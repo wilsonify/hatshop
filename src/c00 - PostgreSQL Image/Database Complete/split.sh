@@ -4,7 +4,7 @@
 input_file="complete.sql"
 
 # Check if input file exists
-if [ ! -f "$input_file" ]; then
+if [[ ! -f "$input_file" ]]; then
   echo "Input file '$input_file' not found. Please make sure the file exists in the current directory."
   exit 1
 fi
@@ -24,7 +24,7 @@ while IFS= read -r line; do
   if [[ $line =~ ^--\ Create ]]; then
 
     # Close the current file if it exists
-    if [ -n "$current_file" ]; then
+    if [[ -n "$current_file" ]]; then
       echo "Closing file: $current_file"
     fi
 
@@ -49,7 +49,7 @@ while IFS= read -r line; do
     echo "$line" > "$current_file"
   else
     # Write the current line to the active file, if it exists
-    if [ -n "$current_file" ]; then
+    if [[ -n "$current_file" ]]; then
       echo "$line" >> "$current_file"
     fi
   fi

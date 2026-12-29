@@ -1,1 +1,2 @@
 FROM dexidp/dex:v2.41.1
+USER 1001:1001

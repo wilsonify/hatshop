@@ -1,1 +1,2 @@
 FROM quay.io/oauth2-proxy/oauth2-proxy:v7.7.1
+USER 65532:65532

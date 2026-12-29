@@ -43,14 +43,18 @@ const { baseUrl, request } = createProbe(BASE);
 const results = [];
 let currentSection = 'general';
 
+function sanitizeLog(value) {
+  return String(value).replace(/[\r\n\u2028\u2029]+/g, ' ');
+}
+
 function section(name) {
   currentSection = name;
-  console.log(`\n── ${name} ${'─'.repeat(Math.max(0, 62 - name.length))}`);
+  console.log(`\n── ${sanitizeLog(name)} ${'─'.repeat(Math.max(0, 62 - name.length))}`);
 }
 
 function check(name, ok, detail = '') {
   results.push({ section: currentSection, name, ok: Boolean(ok), detail });
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `\n        ${detail}` : ''}`);
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${sanitizeLog(name)}${detail ? `\n        ${sanitizeLog(detail)}` : ''}`);
   return Boolean(ok);
 }
 

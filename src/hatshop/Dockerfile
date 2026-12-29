@@ -1,4 +1,8 @@
+FROM composer:2.8.4 AS composer
+
 FROM php:8.2.35-apache AS shared_base
+
+COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 
 # Set default environment variables
 ENV APACHE_SERVER=localhost
@@ -25,8 +29,7 @@ RUN apt-get update && apt-get upgrade -y \
     unzip \
     zlib1g-dev \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install -j$(nproc) bcmath curl iconv intl mbstring pdo pdo_pgsql pgsql soap xml zip \
-    && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    && docker-php-ext-install -j$(nproc) bcmath curl iconv intl mbstring pdo pdo_pgsql pgsql soap xml zip
 
 # Copy core library first (for composer path repository)
 COPY --chown=root:root --chmod=555 core/ /var/www/core/

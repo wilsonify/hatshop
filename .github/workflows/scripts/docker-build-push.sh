@@ -23,7 +23,7 @@ latest_version=$(gh api \
   tail -1) || true
 
 # If no version found, start at 0.0.0
-if [ -z "$latest_version" ]; then
+if [[ -z "$latest_version" ]]; then
   latest_version="0.0.0"
 fi
 
@@ -51,13 +51,13 @@ echo "Branch: $branch_tag"
 # silently aborts the script before anything is built.
 dockerfile_name=""
 for candidate in Dockerfile dockerfile; do
-  if [ -f "$candidate" ]; then
+  if [[ -f "$candidate" ]]; then
     dockerfile_name="$candidate"
     break
   fi
 done
 
-if [ -z "$dockerfile_name" ]; then
+if [[ -z "$dockerfile_name" ]]; then
   echo "No Dockerfile found in $(pwd)" >&2
   exit 1
 fi

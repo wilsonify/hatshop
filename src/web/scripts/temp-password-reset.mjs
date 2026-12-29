@@ -58,10 +58,9 @@ if (mode === '--probe') {
     headers: { origin: baseUrl.origin },
   });
   const issued = (attempt.headers['set-cookie'] ?? []).some((c) => c.startsWith('hatshop_sid='));
+  const location = String(attempt.headers.location ?? '(none)').replace(/[\r\n\u2028\u2029]+/g, ' ');
   console.log(
-    `login probe: status=${attempt.status} expected=${expected} session-issued=${issued} location=${
-      attempt.headers.location ?? '(none)'
-    }`,
+    `login probe: status=${attempt.status} expected=${expected} session-issued=${issued} location=${location}`,
   );
   if (attempt.status !== expected) process.exit(1);
   if (expected === 303 && !issued) {
